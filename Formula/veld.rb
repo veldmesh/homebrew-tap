@@ -2,27 +2,27 @@
 # Do not edit it directly in the homebrew-tap repo — edit the template and re-release.
 class Veld < Formula
   desc "Zero-trust mesh VPN daemon and CLI"
-  homepage "https://veld.io"
-  license "MIT"
-  version "0.2.1"
+  homepage "https://veldmesh.io"
+  license all_of: ["MIT", "BUSL-1.1"]
+  version "0.3.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/veldmesh/veld/releases/download/v#{version}/veld-v#{version}-darwin_arm64.tar.gz"
-      sha256 "68e0b57e73326b72e89b053d1f489b4da58184ecbe13518d97bf0ba49127725c"
+      sha256 "3df6594d244d2f21fae33bd2efedb6ee3a9bf7f0ca0c0858c61c2e3014588f88"
     else
       url "https://github.com/veldmesh/veld/releases/download/v#{version}/veld-v#{version}-darwin_amd64.tar.gz"
-      sha256 "fc8ecdf1fe43a698762d9ba75cdc2d3047307b818ecec249b280fe20cbbff3d2"
+      sha256 "3f2bdb98a803d7b417eee2870ee31f7f64fd90046343768121e7a1ad9c22aa84"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
       url "https://github.com/veldmesh/veld/releases/download/v#{version}/veld-v#{version}-linux_arm64.tar.gz"
-      sha256 "bd3e4e4dea67b514ed4fd7ef4e112891fe0b5231149168a6ad0c22aaf23cfe9d"
+      sha256 "be204575d19d2f5f2b709964eed85dd0754bfa1d3db1d25fd960ac5759855893"
     else
       url "https://github.com/veldmesh/veld/releases/download/v#{version}/veld-v#{version}-linux_amd64.tar.gz"
-      sha256 "52604bf3f1c763645de26f0c1079319efb93285555d52ef848f1c0b12b68093d"
+      sha256 "84d9f183919cd895b443200f35f64f8409d7744bbb5194a76cc4b5199fb44f1c"
     end
   end
 
@@ -30,6 +30,7 @@ class Veld < Formula
     bin.install "veld"
     bin.install "veld-daemon"
     bin.install "veld-coord"
+    prefix.install "LICENSE", "LICENSE-coord", "THIRD_PARTY_NOTICES.md"
   end
 
   service do
